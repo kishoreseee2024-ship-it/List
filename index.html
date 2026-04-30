@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>To Do App</title>
+    <style>
+        body{
+            width: 100%;
+            height: 100vh;              
+            display: flex;              
+            justify-content: center;    
+            align-items: center;        
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial;
+        }
+
+        .container{
+            width: 400px;
+            border: 2px solid palevioletred;
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        #add{
+            padding: 10px 20px;
+            border: none;
+            background-color: beige;
+            border-radius: 15px;
+            margin: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #add:hover{
+            background-color: palevioletred;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        input{
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid gray;
+        }
+
+        li{
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            /* Animation on add */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlide 0.4s forwards;
+        }
+
+        @keyframes fadeSlide{
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Completed task */
+        .completed span{
+            text-decoration: line-through;
+            color: gray;
+            transition: 0.3s;
+        }
+
+        .completed{
+            background: #d4edda;
+        }
+
+        /* Delete animation */
+        .remove{
+            animation: fadeOut 0.4s forwards;
+        }
+
+        @keyframes fadeOut{
+            to{
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        button{
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> To Do list App </h1>
+        <input type="text" id="text" placeholder="Enter task...">        
+        <button id="add">Add task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let taskList = document.getElementById("taskList");
+        let textInput = document.getElementById("text");
+
+        function addTask(){
+            let text = textInput.value;
+
+            if(text == ""){
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let CheckBox = document.createElement("input");
+            CheckBox.type = "checkbox";
+
+            let span = document.createElement("span");
+            span.innerText = text;
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.innerText = "Delete";
+            deleteBtn.style.backgroundColor = "orangered";
+            deleteBtn.style.padding = "5px 15px";
+            deleteBtn.style.border = "none";
+            deleteBtn.style.borderRadius = "5px";
+
+            // Checkbox animation
+            CheckBox.addEventListener("change", function(){
+                li.classList.toggle("completed");
+            });
+
+            // Delete animation
+            deleteBtn.addEventListener("click", function(){
+                li.classList.add("remove");
+                setTimeout(() => {
+                    taskList.removeChild(li);
+                }, 400);
+            });
+
+            li.appendChild(CheckBox);
+            li.appendChild(span);
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+            textInput.value = "";
+        }
+
+        document.getElementById("add").addEventListener("click", addTask);
+
+        textInput.addEventListener("keypress", function(e){
+            if(e.key == "Enter") addTask();
+        });
+    </script>
+</body>
+</html>
